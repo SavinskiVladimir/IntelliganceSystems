@@ -89,11 +89,6 @@ def solve(formulas, names=()):
                           for name, number in encoder.names.items()})
 
 def entailment(formulas, goal, names=()):
-    """Classify entailment and return witnesses for both goal truth values.
-
-    Models satisfy all base formulas. No models are returned for an
-    inconsistent knowledge base.
-    """
     base = solve(formulas, names)
     if base.status == "UNSAT":
         return Answer("INCONSISTENT")
